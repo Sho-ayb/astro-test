@@ -1,16 +1,25 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.tsx';
+import Counter from '../components/Counter.tsx';
+import Card from '../components/Card.tsx';
 
+// Importing scss file
+import '../styles/global.scss';
+const { generator } = Astro;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout {generator} title="Astro Starter">
+  <h1 class="u-text-center">Welcome to Astro Starter</h1>
+  <Counter client:load />
+  <Card highlight client:load>
+    <p>This card is highlighted!</p>
+  </Card>
+</BaseLayout>
+
+<!-- 
+
+since Counter is a react component we need to ensure that the page is loaded before it is rendered - this is because
+react components need the browser environment to handle useState and onClick methods.
+
+
+-->
